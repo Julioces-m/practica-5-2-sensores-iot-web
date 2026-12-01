@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Visor WSS · Sensores IoT</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./visor.mjs"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap bar"><strong>Sensores<span>IoT</span></strong><a href="./">Volver a la práctica</a></div></header>
+  <main class="wrap viewer">
+    <section class="intro"><p class="eyebrow">VEHÍCULO 01 / WEBSOCKET</p><h1>Visor de eventos WSS</h1><p>Abre una sesión independiente para observar los mensajes que emite el backend.</p></section>
+    <section class="card">
+      <h2>Conexión del panel</h2>
+      <form id="connect">
+        <label>Correo <input name="email" autocomplete="username" type="email"></label>
+        <label>Contraseña <input name="password" autocomplete="current-password" type="password"></label>
+        <label class="wide">JWT de acceso (opcional) <input name="jwt" type="password" autocomplete="off" spellcheck="false"></label>
+        <div class="actions"><button class="primary" type="submit">Conectar</button><button id="disconnect" type="button" disabled>Desconectar</button></div>
+      </form>
+      <p id="socket-state" role="status">Desconectado</p>
+    </section>
+    <section class="card">
+      <div class="section-head"><h2>Mensajes recibidos</h2><button id="clear">Limpiar</button></div>
+      <p id="empty">Todavía no se recibieron mensajes WSS.</p>
+      <ol id="messages" class="events"></ol>
+    </section>
+  </main>
+</body>
+</html>

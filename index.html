@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Práctica 5.2 de orientación y movimiento con sensores del teléfono.">
+  <title>Práctica 5.2 · Sensores IoT</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap bar"><strong>Sensores<span>IoT</span></strong><a href="./visor.html" target="_blank" rel="noopener">Abrir visor WSS</a></div></header>
+  <main class="wrap">
+    <section class="intro">
+      <p class="eyebrow">PRÁCTICA 5.2 / VEHÍCULO 01</p>
+      <h1>Control por movimiento</h1>
+      <p>Calibra la posición del teléfono y reconoce gestos con sus sensores.</p>
+      <div class="services" aria-label="Estado de servicios">
+        <span id="api">API · consultando</span><span id="db">RDS · pendiente</span><span id="wss">WSS · sin sesión</span>
+        <button id="health" class="quiet">Actualizar estado</button>
+      </div>
+    </section>
+    <div class="grid">
+      <section class="card telemetry" aria-labelledby="sensor-title">
+        <div class="section-head"><h2 id="sensor-title">Sensores del teléfono</h2><span id="sensor-state" class="badge">En espera</span></div>
+        <div class="instrument" aria-hidden="true"><div class="dial"><i id="dot"></i></div></div>
+        <div class="readings">
+          <div><span>Inclinación</span><output id="tilt">—</output></div>
+          <div><span>Giro</span><output id="yaw">—</output></div>
+          <div><span>Sacudida</span><output id="shake">—</output></div>
+        </div>
+        <p id="sensor-help" role="status">Activa los sensores y sostén el teléfono vertical en la posición de reposo.</p>
+        <div class="actions"><button id="enable" class="primary">Activar sensores</button><button id="calibrate" disabled>Calibrar neutro</button></div>
+      </section>
+      <section class="card operation" aria-labelledby="control-title">
+        <div class="section-head"><h2 id="control-title">Control</h2><span id="mode-badge" class="badge">Simulación local</span></div>
+        <div class="gesture"><span>Gesto detectado</span><strong id="gesture">Neutro</strong><small id="command-label">Calibración pendiente</small></div>
+        <div class="actions control-actions"><button id="hold" class="primary" disabled>Mantener para habilitar</button><button id="stop" class="stop">STOP</button></div>
+        <p id="control-state" role="status">La simulación local reconoce gestos sin enviar órdenes.</p>
+        <button id="remote" class="remote-button" type="button" aria-describedby="remote-state">Activar modo remoto</button>
+        <p id="remote-state" role="status" tabindex="-1">Inicia sesión en la práctica para activar el modo remoto.</p>
+        <details id="session">
+          <summary>Sesión del vehículo</summary>
+          <form id="login">
+            <label>Correo <input name="email" type="email" autocomplete="username" required></label>
+            <label>Contraseña <input name="password" type="password" autocomplete="current-password" required></label>
+            <button type="submit" class="primary">Iniciar sesión</button>
+          </form>
+          <div class="actions"><button id="logout" hidden>Cerrar sesión</button><button id="reconnect" hidden>Reconectar WSS</button><button id="reload-catalog" hidden>Volver a cargar catálogo</button></div>
+          <p id="session-state" role="status">Inicia sesión para cargar el catálogo del vehículo.</p>
+        </details>
+      </section>
+      <section class="card" aria-labelledby="catalog-title">
+        <h2 id="catalog-title">Catálogo y asignaciones</h2>
+        <p id="catalog-state">El catálogo se consulta directamente al backend.</p>
+        <div id="mapping"></div>
+      </section>
+      <section class="card" aria-labelledby="activity-title">
+        <h2 id="activity-title">Actividad de la práctica</h2>
+        <p id="activity-empty">Aquí aparecerán las acciones locales y las respuestas REST.</p>
+        <ol id="activity" class="events" aria-label="Actividad reciente"></ol>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap">Práctica independiente · Vehículo 1</footer>
+</body>
+</html>
