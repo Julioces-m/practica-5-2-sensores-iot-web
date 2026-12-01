@@ -48,6 +48,12 @@ export async function login(correo, password) {
   if (!data?.access_token || typeof data.access_token !== 'string') throw new Error('Respuesta de sesión sin token.');
   return data;
 }
+export function loginFailureMessage(error) {
+  if (error.status === 401) {
+    return 'El backend rechazó el inicio de sesión (401). Revisa el correo y la contraseña de tu cuenta IoT.';
+  }
+  return `No se pudo iniciar sesión${error.status ? ' · HTTP ' + error.status : ''}.`;
+}
 export const logout = refresh_token => request(API + '/auth/logout', { body: { refresh_token } });
 export async function catalog(token) {
   const { data } = await request(API + `/comandos/vehiculo/${VEHICLE}`, { token });

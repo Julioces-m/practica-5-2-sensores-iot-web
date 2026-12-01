@@ -1,4 +1,4 @@
-import { catalog, commandName, findStop, health, isStopName, listenPanel, login, logout, sendMovement, STOP_CODE } from './api.mjs';
+import { catalog, commandName, findStop, health, isStopName, listenPanel, login, loginFailureMessage, logout, sendMovement, STOP_CODE } from './api.mjs';
 import { calibrate, classify, defaults, GESTURES, GestureFilter, relative } from './sensors.mjs';
 
 const el = id => document.getElementById(id);
@@ -456,7 +456,7 @@ el('login').addEventListener('submit', async event => {
   } catch (error) {
     el('session-state').textContent = state.credentials
       ? `Sesión activa. No se pudo cargar el catálogo${error.status ? ' · HTTP ' + error.status : ''}.`
-      : `No se pudo iniciar sesión${error.status ? ' · HTTP ' + error.status : ''}.`;
+      : loginFailureMessage(error);
   } finally {
     form.elements.password.value = '';
     button.disabled = false;

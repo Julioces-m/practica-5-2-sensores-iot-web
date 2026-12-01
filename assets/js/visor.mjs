@@ -1,4 +1,4 @@
-import { listenPanel, login, redactEvent } from './api.mjs';
+import { listenPanel, login, loginFailureMessage, redactEvent } from './api.mjs';
 
 const el = id => document.getElementById(id);
 const form = el('connect');
@@ -48,7 +48,7 @@ form.addEventListener('submit', async event => {
     socket = current;
     disconnect.disabled = false;
   } catch (error) {
-    el('socket-state').textContent = `No se abrió la sesión${error.status ? ' · HTTP ' + error.status : ''}.`;
+    el('socket-state').textContent = error.status ? loginFailureMessage(error) : 'No se pudo abrir la conexión.';
     connect.disabled = false;
   }
 });
